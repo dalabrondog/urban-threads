@@ -1,0 +1,155 @@
+[
+  {
+    "id": "p1",
+    "name": "Minimalist Tailored Trench Coat",
+    "price": 8999,
+    "rating": 4.8,
+    "reviewsCount": 42,
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800&auto=format&fit=crop&q=60",
+    "category": "men",
+    "tag": "Exclusive",
+    "isNew": true,
+    "isSale": false,
+    "description": "Double-breasted trench coat crafted from a premium water-repellent cotton blend. Featuring structured shoulders, buttoned epaulettes, and a waist-defining belt for a timeless silhouette.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "name": "Beige", "hex": "#d7ccc8" },
+      { "name": "Classic Black", "hex": "#09090b" }
+    ]
+  },
+  {
+    "id": "p2",
+    "name": "Oversized Cashmere Mockneck",
+    "price": 5999,
+    "rating": 4.9,
+    "reviewsCount": 68,
+    "image": "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1608063615781-e2ef8c13d114?w=800&auto=format&fit=crop&q=60",
+    "category": "men",
+    "tag": "Best Seller",
+    "isNew": false,
+    "isSale": false,
+    "description": "Knitted from ultra-soft Mongolian cashmere, this mockneck sweater offers unmatched warmth and a relaxed silhouette. Finished with ribbed trims and dropped shoulders.",
+    "sizes": ["M", "L", "XL"],
+    "colors": [
+      { "name": "Heather Gray", "hex": "#e4e4e7" },
+      { "name": "Cobalt Blue", "hex": "#2563eb" },
+      { "name": "Charcoal", "hex": "#27272a" }
+    ]
+  },
+  {
+    "id": "p3",
+    "name": "Structured Linen Blazer",
+    "price": 6499,
+    "rating": 4.7,
+    "reviewsCount": 29,
+    "image": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=800&auto=format&fit=crop&q=60",
+    "category": "women",
+    "tag": "New",
+    "isNew": true,
+    "isSale": false,
+    "description": "Tailored linen-blend blazer featuring clean notch lapels, a single-button closure, and light shoulder padding. An effortless layering piece for warm-weather styling.",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Off-White", "hex": "#f4f4f5" },
+      { "name": "Classic Black", "hex": "#09090b" }
+    ]
+  },
+  {
+    "id": "p4",
+    "name": "Silk Pleated Midi Dress",
+    "price": 9999,
+    "rating": 4.9,
+    "reviewsCount": 54,
+    "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1495385794356-15371f548e61?w=800&auto=format&fit=crop&q=60",
+    "category": "women",
+    "tag": "Sale",
+    "isNew": false,
+    "isSale": true,
+    "discountPrice": 7999,
+    "description": "Fluid midi dress crafted in sandwashed mulberry silk. Features a pleated skirt that creates beautiful motion, a subtle V-neckline, and an adjustable tie back.",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Deep Navy", "hex": "#1e3a8a" },
+      { "name": "Emerald", "hex": "#064e3b" }
+    ]
+  },
+  {
+    "id": "p5",
+    "name": "Commuter Knit Sneaker",
+    "price": 4499,
+    "rating": 4.6,
+    "reviewsCount": 112,
+    "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&auto=format&fit=crop&q=60",
+    "category": "shoes",
+    "tag": "Best Seller",
+    "isNew": false,
+    "isSale": false,
+    "description": "Ultra-lightweight sneakers built with a breathable recycled knit upper and responsive rubber outsoles. Engineered for continuous comfort during active urban transit.",
+    "sizes": ["7", "8", "9", "10", "11"],
+    "colors": [
+      { "name": "Off-White", "hex": "#f4f4f5" },
+      { "name": "Stealth Black", "hex": "#18181b" }
+    ]
+  },
+  {
+    "id": "p6",
+    "name": "Handcrafted Leather Chelsea Boots",
+    "price": 7999,
+    "rating": 4.8,
+    "reviewsCount": 38,
+    "image": "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop&q=60",
+    "category": "shoes",
+    "tag": "New",
+    "isNew": true,
+    "isSale": false,
+    "description": "Premium full-grain Italian leather Chelsea boots. Features elasticated side gussets, leather pull tabs, and a Blake-stitched leather sole with a rubber grip insert.",
+    "sizes": ["8", "9", "10", "11", "12"],
+    "colors": [
+      { "name": "Tan Leather", "hex": "#78350f" },
+      { "name": "Matte Black", "hex": "#09090b" }
+    ]
+  },
+  {
+    "id": "p7",
+    "name": "Suede Minimalist Crossbody Bag",
+    "price": 5499,
+    "rating": 4.7,
+    "reviewsCount": 47,
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&auto=format&fit=crop&q=60",
+    "category": "accessories",
+    "tag": "Sale",
+    "isNew": false,
+    "isSale": true,
+    "discountPrice": 4399,
+    "description": "Elegant envelope bag crafted from fine calf suede with a smooth leather strap. Features a magnetic foldover flap and internal zip compartment to store daily essentials.",
+    "colors": [
+      { "name": "Saddle Brown", "hex": "#92400e" },
+      { "name": "Taupe", "hex": "#a1a1aa" }
+    ]
+  },
+  {
+    "id": "p8",
+    "name": "Acetate Square Sunglasses",
+    "price": 2999,
+    "rating": 4.5,
+    "reviewsCount": 89,
+    "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&auto=format&fit=crop&q=60",
+    "imageAlt": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&auto=format&fit=crop&q=60",
+    "category": "accessories",
+    "tag": "New",
+    "isNew": true,
+    "isSale": false,
+    "description": "Classic square-frame sunglasses handcrafted from premium biological acetate. Equipped with 100% UVA/UVB protective dark-tinted polarized lenses.",
+    "colors": [
+      { "name": "Glossy Black", "hex": "#09090b" },
+      { "name": "Tortoise Shell", "hex": "#451a03" }
+    ]
+  }
+]
