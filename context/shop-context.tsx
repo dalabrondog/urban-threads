@@ -1,5 +1,5 @@
 "use client";
-
+import productsData from "@/data/products.json";
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface ProductColor {
@@ -157,7 +157,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [reviews, setReviews] = useState<Record<string, Review[]>>({});
   const [orders, setOrders] = useState<Order[]>([]);
   const [savedAddresses, setSavedAddresses] = useState<string[]>([]);
-  
+
   // Coupon states
   const [couponCode, setCouponCode] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
@@ -175,7 +175,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const addToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
     const id = Math.random().toString(36).substring(2, 9);
     setToasts((prev) => [...prev, { id, message, type }]);
-    
+
     // Auto remove after 3.5 seconds
     setTimeout(() => {
       removeToast(id);
@@ -197,14 +197,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       const storedReviews = localStorage.getItem("urban_threads_reviews");
       const storedOrders = localStorage.getItem("urban_threads_orders");
       const storedAddresses = localStorage.getItem("urban_threads_addresses");
-      
+
       if (storedCart) setCart(JSON.parse(storedCart));
       if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
       if (storedUser) setUser(JSON.parse(storedUser));
       if (storedViewed) setRecentlyViewed(JSON.parse(storedViewed));
       if (storedOrders) setOrders(JSON.parse(storedOrders));
       if (storedAddresses) setSavedAddresses(JSON.parse(storedAddresses));
-      
+
       if (storedReviews) {
         setReviews(JSON.parse(storedReviews));
       } else {
@@ -259,7 +259,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const addToCart = (product: Product, quantity = 1, color?: string, size?: string) => {
     const itemColor = color || (product.colors && product.colors[0]?.name) || "Standard";
     const itemSize = size || (product.sizes && product.sizes[0]) || "Standard";
-    
+
     setCart((prev) => {
       const existingIndex = prev.findIndex(
         (item) =>
@@ -292,7 +292,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     const item = cart.find(
       (i) => i.product.id === productId && i.selectedColor === color && i.selectedSize === size
     );
-    
+
     setCart((prev) =>
       prev.filter(
         (i) =>
@@ -322,8 +322,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) =>
       prev.map((item) =>
         item.product.id === productId &&
-        item.selectedColor === color &&
-        item.selectedSize === size
+          item.selectedColor === color &&
+          item.selectedSize === size
           ? { ...item, quantity }
           : item
       )
@@ -333,7 +333,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const toggleWishlist = (productId: string) => {
     const isFav = wishlist.includes(productId);
     const prod = (productsData as Product[]).find(p => p.id === productId);
-    
+
     setWishlist((prev) => {
       if (prev.includes(productId)) {
         return prev.filter((id) => id !== productId);
@@ -404,15 +404,15 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   // Apply Coupon Code
   const applyCoupon = (code: string, cartSubtotal: number) => {
     const normalizedCode = code.trim().toUpperCase();
-    
+
     if (normalizedCode === "WELCOME10") {
       setCouponCode("WELCOME10");
       setCouponDiscount(10);
       setCouponType("percent");
       addToast("Promo code 'WELCOME10' applied: 10% Off!", 'success');
       return null;
-    } 
-    
+    }
+
     if (normalizedCode === "SAVE500") {
       if (cartSubtotal < 1500) {
         addToast("SAVE500 requires minimum subtotal of ₹1,500.", 'error');
