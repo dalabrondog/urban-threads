@@ -14,7 +14,7 @@ export function ToastNotifications() {
         {toasts.map((toast) => {
           let Icon = Info;
           let iconColor = "text-blue-500";
-          let bgColor = "bg-background border-border";
+          const bgColor = "bg-background border-border";
 
           if (toast.type === "success") {
             Icon = CheckCircle;
