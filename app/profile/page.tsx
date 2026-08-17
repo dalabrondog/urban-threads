@@ -64,12 +64,12 @@ export default function ProfilePage() {
       <div className="min-h-screen flex flex-col justify-between bg-background font-sans">
         <Navbar />
         <main className="flex-1 flex flex-col items-center justify-center py-20 text-center px-4 max-w-sm mx-auto space-y-6">
-          <div className="size-16 rounded-full bg-blue-600/5 text-blue-600 flex items-center justify-center border border-blue-600/10">
+          <div className="size-16 rounded-full bg-zinc-100 dark:bg-zinc-800 text-foreground flex items-center justify-center border border-border">
             <User className="size-8 stroke-[1.5]" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold tracking-wider text-foreground">SIGN IN REQUIRED</h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <h2 className="text-sm font-bold tracking-widest text-foreground uppercase">SIGN IN REQUIRED</h2>
+            <p className="text-xs text-muted-foreground leading-relaxed uppercase tracking-wider font-light">
               Please sign in or create an account to view your dashboard, order history, and saved addresses.
             </p>
           </div>
@@ -101,14 +101,14 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 items-start">
           
           {/* 1. Account Nav Sidebar */}
-          <aside className="space-y-6 bg-muted/10 border border-border/80 p-6 rounded-2xl">
+          <aside className="space-y-6 bg-muted/10 border border-border/85 p-6 rounded-2xl">
             <div className="flex items-center gap-3">
-              <div className="size-12 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center uppercase shadow-md">
+              <div className="size-12 rounded-full bg-foreground text-background font-bold flex items-center justify-center uppercase shadow-md text-sm tracking-wider">
                 {user.name.split(" ").map(n => n[0]).join("")}
               </div>
               <div className="min-w-0">
                 <h2 className="text-sm font-extrabold text-foreground truncate uppercase">{user.name}</h2>
-                <span className="text-xs text-muted-foreground truncate block mt-0.5">{user.email}</span>
+                <span className="text-[10px] text-muted-foreground truncate block mt-0.5">{user.email}</span>
               </div>
             </div>
 
@@ -126,7 +126,7 @@ export default function ProfilePage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full text-left py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                    className={`w-full text-left py-2.5 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest flex items-center gap-2.5 transition-colors cursor-pointer ${
                       activeTab === tab.id
                         ? "bg-foreground text-background"
                         : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
@@ -139,7 +139,7 @@ export default function ProfilePage() {
               })}
               <button
                 onClick={handleLogout}
-                className="w-full text-left py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 text-destructive hover:bg-destructive/5 transition-colors mt-4 cursor-pointer border border-transparent hover:border-destructive/10"
+                className="w-full text-left py-2.5 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest flex items-center gap-2.5 text-destructive hover:bg-destructive/5 transition-colors mt-4 cursor-pointer border border-transparent hover:border-destructive/10"
               >
                 <LogOut className="size-4 shrink-0" />
                 Sign Out
@@ -154,10 +154,10 @@ export default function ProfilePage() {
             {activeTab === "dashboard" && (
               <div className="space-y-8">
                 <div className="border-b border-border/80 pb-4">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-foreground uppercase">
+                  <h1 className="text-2xl font-light tracking-widest text-foreground uppercase">
                     My Dashboard
                   </h1>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-1">
                     Welcome back to Urban Threads. Manage your profile parameters and review recent activities.
                   </p>
                 </div>
@@ -165,30 +165,30 @@ export default function ProfilePage() {
                 {/* Dashboard Stats Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div className="bg-muted/10 border border-border p-6 rounded-2xl flex items-center gap-4">
-                    <div className="size-10 rounded-xl bg-blue-600/5 text-blue-600 border border-blue-600/10 flex items-center justify-center">
+                    <div className="size-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-foreground border border-border/40 flex items-center justify-center">
                       <ShoppingBag className="size-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Orders</span>
-                      <strong className="text-xl text-foreground mt-0.5 block">{orders.length} Placed</strong>
+                      <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider block">Orders</span>
+                      <strong className="text-sm font-semibold text-foreground uppercase tracking-wider mt-0.5 block">{orders.length} Placed</strong>
                     </div>
                   </div>
                   <div className="bg-muted/10 border border-border p-6 rounded-2xl flex items-center gap-4">
-                    <div className="size-10 rounded-xl bg-blue-600/5 text-blue-600 border border-blue-600/10 flex items-center justify-center">
+                    <div className="size-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-foreground border border-border/40 flex items-center justify-center">
                       <Heart className="size-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Wishlist</span>
-                      <strong className="text-xl text-foreground mt-0.5 block">{wishlist.length} Saved</strong>
+                      <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider block">Wishlist</span>
+                      <strong className="text-sm font-semibold text-foreground uppercase tracking-wider mt-0.5 block">{wishlist.length} Saved</strong>
                     </div>
                   </div>
                   <div className="bg-muted/10 border border-border p-6 rounded-2xl flex items-center gap-4">
-                    <div className="size-10 rounded-xl bg-blue-600/5 text-blue-600 border border-blue-600/10 flex items-center justify-center">
+                    <div className="size-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-foreground border border-border/40 flex items-center justify-center">
                       <MapPin className="size-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Addresses</span>
-                      <strong className="text-xl text-foreground mt-0.5 block">{savedAddresses.length} Saved</strong>
+                      <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider block">Addresses</span>
+                      <strong className="text-sm font-semibold text-foreground uppercase tracking-wider mt-0.5 block">{savedAddresses.length} Saved</strong>
                     </div>
                   </div>
                 </div>
@@ -197,11 +197,11 @@ export default function ProfilePage() {
                 {recentlyViewedProducts.length > 0 && (
                   <div className="space-y-4 pt-4">
                     <div className="flex items-center justify-between border-b border-border/60 pb-2">
-                      <h2 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                        <Eye className="size-4 text-blue-600" />
+                      <h2 className="text-xs font-bold uppercase tracking-widest text-foreground flex items-center gap-1.5">
+                        <Eye className="size-4 text-foreground" />
                         Recently Viewed
                       </h2>
-                      <Link href="/products" className="text-[10px] font-bold text-blue-600 hover:underline">
+                      <Link href="/products" className="text-[9px] font-bold text-zinc-500 hover:text-foreground uppercase tracking-wider hover:underline">
                         Shop Collections
                       </Link>
                     </div>
@@ -219,15 +219,15 @@ export default function ProfilePage() {
             {activeTab === "orders" && (
               <div className="space-y-6">
                 <div className="border-b border-border/80 pb-4">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-foreground uppercase">
+                  <h1 className="text-2xl font-light tracking-widest text-foreground uppercase">
                     Order History
                   </h1>
                 </div>
 
                 {orders.length === 0 ? (
                   <div className="text-center py-12 border border-border/60 border-dashed rounded-2xl p-6 bg-muted/5">
-                    <p className="text-sm text-muted-foreground">You haven&apos;t placed any orders yet.</p>
-                    <Link href="/products" className="text-xs font-bold text-blue-600 hover:underline mt-2 inline-block">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">You haven&apos;t placed any orders yet.</p>
+                    <Link href="/products" className="text-[10px] font-bold text-zinc-500 hover:text-foreground uppercase tracking-widest mt-2 inline-block">
                       Start Shopping
                     </Link>
                   </div>
@@ -235,10 +235,10 @@ export default function ProfilePage() {
                   <div className="space-y-6">
                     {orders.map((order) => (
                       <div key={order.id} className="border border-border rounded-xl overflow-hidden p-5 space-y-4 bg-muted/5">
-                        <div className="flex flex-wrap justify-between items-center text-xs border-b border-border/60 pb-3 gap-2">
+                        <div className="flex flex-wrap justify-between items-center text-xs border-b border-border/60 pb-3 gap-2 uppercase tracking-wider font-light">
                           <div>
                             <span className="text-muted-foreground block text-[9px] tracking-wider mb-0.5">Order ID</span>
-                            <strong className="text-foreground">{order.id}</strong>
+                            <strong className="text-foreground font-semibold">{order.id}</strong>
                           </div>
                           <div>
                             <span className="text-muted-foreground block text-[9px] tracking-wider mb-0.5">Date</span>
@@ -246,13 +246,13 @@ export default function ProfilePage() {
                           </div>
                           <div>
                             <span className="text-muted-foreground block text-[9px] tracking-wider mb-0.5">Delivery Status</span>
-                            <span className="bg-blue-600/5 text-blue-600 border border-blue-600/10 px-2 py-0.5 rounded text-[10px] font-bold uppercase">
+                            <span className="bg-zinc-100 dark:bg-zinc-800 text-foreground border border-border/50 px-2 py-0.5 rounded text-[10px] font-bold">
                               {order.status}
                             </span>
                           </div>
                           <div>
                             <span className="text-muted-foreground block text-[9px] tracking-wider mb-0.5">Total Paid</span>
-                            <strong className="text-blue-600 font-extrabold">₹{order.total}</strong>
+                            <strong className="text-foreground font-extrabold">₹{order.total}</strong>
                           </div>
                         </div>
 
@@ -262,7 +262,7 @@ export default function ProfilePage() {
                               <div className="flex items-center gap-3">
                                 <img src={item.image} alt={item.name} className="size-10 rounded object-cover border border-border/50 shrink-0" />
                                 <div>
-                                  <span className="font-bold text-foreground block truncate max-w-[200px]">{item.name}</span>
+                                  <span className="font-bold text-foreground block truncate max-w-[200px] uppercase tracking-wider">{item.name}</span>
                                   <span className="text-[10px] text-muted-foreground">Size: {item.selectedSize} | Color: {item.selectedColor} | Qty: {item.quantity}</span>
                                 </div>
                               </div>
@@ -281,15 +281,15 @@ export default function ProfilePage() {
             {activeTab === "wishlist" && (
               <div className="space-y-6">
                 <div className="border-b border-border/80 pb-4">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-foreground uppercase">
+                  <h1 className="text-2xl font-light tracking-widest text-foreground uppercase">
                     My Wishlist
                   </h1>
                 </div>
 
                 {wishlistProducts.length === 0 ? (
                   <div className="text-center py-12 border border-border/60 border-dashed rounded-2xl p-6 bg-muted/5">
-                    <p className="text-sm text-muted-foreground">Your wishlist is empty.</p>
-                    <Link href="/products" className="text-xs font-bold text-blue-600 hover:underline mt-2 inline-block">
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Your wishlist is empty.</p>
+                    <Link href="/products" className="text-[10px] font-bold text-zinc-500 hover:text-foreground uppercase tracking-widest mt-2 inline-block">
                       Browse Styles
                     </Link>
                   </div>
@@ -307,12 +307,12 @@ export default function ProfilePage() {
             {activeTab === "addresses" && (
               <div className="space-y-6">
                 <div className="border-b border-border/80 pb-4 flex justify-between items-center">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-foreground uppercase">
+                  <h1 className="text-2xl font-light tracking-widest text-foreground uppercase">
                     Saved Addresses
                   </h1>
                   <button
                     onClick={() => setShowAddressForm(!showAddressForm)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-foreground uppercase tracking-widest"
                   >
                     <Plus className="size-4" />
                     Add Address
@@ -321,27 +321,27 @@ export default function ProfilePage() {
 
                 {/* Add Address Form overlay/panel */}
                 {showAddressForm && (
-                  <form onSubmit={handleAddAddressSubmit} className="bg-muted/15 border border-border/80 rounded-2xl p-5 space-y-3">
-                    <label className="text-[10px] font-bold tracking-wider text-foreground uppercase">Enter New Address Details</label>
+                  <form onSubmit={handleAddAddressSubmit} className="bg-muted/15 border border-border/80 rounded-2xl p-5 space-y-3 animate-fade-in">
+                    <label className="text-[9px] font-bold tracking-widest text-foreground uppercase">Enter New Address Details</label>
                     <textarea
                       value={newAddressText}
                       onChange={(e) => setNewAddressText(e.target.value)}
                       placeholder="e.g. 101 Fashion Residency, MG Road, Bangalore, KA - 560001"
                       rows={3}
                       required
-                      className="w-full bg-background border border-border focus:border-blue-600 rounded-md py-2.5 px-3.5 text-sm outline-none"
+                      className="w-full bg-background border border-border focus:border-foreground rounded-md py-2.5 px-3.5 text-xs outline-none"
                     />
                     <div className="flex gap-2 justify-end">
                       <button
                         type="button"
                         onClick={() => setShowAddressForm(false)}
-                        className="py-2 px-4 rounded border border-border text-xs font-bold uppercase tracking-wider hover:bg-muted"
+                        className="py-2 px-4 border border-border text-[9px] font-bold uppercase tracking-widest hover:bg-muted"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="py-2 px-5 bg-foreground text-background hover:bg-foreground/90 rounded text-xs font-bold uppercase tracking-wider"
+                        className="py-2 px-5 bg-foreground text-background hover:bg-foreground/90 rounded text-[9px] font-bold uppercase tracking-widest"
                       >
                         Save Address
                       </button>
@@ -352,7 +352,7 @@ export default function ProfilePage() {
                 {/* Address List */}
                 {savedAddresses.length === 0 ? (
                   <div className="text-center py-12 border border-border/60 border-dashed rounded-2xl p-6 bg-muted/5">
-                    <p className="text-sm text-muted-foreground">You haven&apos;t saved any addresses yet.</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">You haven&apos;t saved any addresses yet.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -362,12 +362,12 @@ export default function ProfilePage() {
                         className="border border-border rounded-xl p-4 flex justify-between items-start bg-muted/5 hover:bg-muted/10 transition-colors"
                       >
                         <div className="flex items-start gap-2.5">
-                          <MapPin className="size-4 text-blue-600 shrink-0 mt-0.5" />
-                          <p className="text-xs text-foreground leading-relaxed">{addr}</p>
+                          <MapPin className="size-4 text-zinc-500 shrink-0 mt-0.5" />
+                          <p className="text-xs text-foreground leading-relaxed font-light">{addr}</p>
                         </div>
                         <button
                           onClick={() => removeAddress(idx)}
-                          className="text-muted-foreground hover:text-destructive shrink-0 p-1 rounded-full"
+                          className="text-muted-foreground hover:text-destructive shrink-0 p-1 rounded-full cursor-pointer"
                           title="Delete address"
                         >
                           <Trash2 className="size-3.5" />

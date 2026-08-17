@@ -8,12 +8,12 @@ export function Footer() {
     {
       title: "COLLECTIONS",
       links: [
-        { name: "Men's Apparel", href: "#men" },
-        { name: "Women's Apparel", href: "#women" },
-        { name: "Footwear & Shoes", href: "#shoes" },
-        { name: "Accessories", href: "#accessories" },
-        { name: "New Arrivals", href: "#new-arrivals" },
-        { name: "Limited Edition", href: "#" },
+        { name: "Men's Apparel", href: "/products?category=men" },
+        { name: "Women's Apparel", href: "/products?category=women" },
+        { name: "Footwear & Shoes", href: "/products?category=shoes" },
+        { name: "Accessories", href: "/products?category=accessories" },
+        { name: "New Arrivals", href: "/products?new=true" },
+        { name: "Limited Edition", href: "/products" },
       ],
     },
     {
@@ -41,7 +41,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-zinc-950 text-zinc-300 border-t border-zinc-900 pt-16 pb-8 font-sans">
+    <footer className="bg-zinc-950 text-zinc-300 border-t border-zinc-900 pt-20 pb-10 font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand Info */}
@@ -50,22 +50,22 @@ export function Footer() {
               <span className="text-xl font-bold tracking-wider text-white">
                 URBAN THREADS
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+              <span className="h-1.5 w-1.5 rounded-full bg-white"></span>
             </Link>
-            <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            <p className="text-xs text-zinc-400 max-w-sm leading-relaxed uppercase tracking-wider font-light">
               Curated clothing that blends minimalist aesthetic with modern street functionality. Crafted from premium sustainably-sourced fabrics.
             </p>
-            <div className="space-y-2 pt-2 text-sm text-zinc-400">
-              <div className="flex items-center gap-2">
-                <MapPin className="size-4 text-blue-600" />
+            <div className="space-y-2 pt-2 text-xs text-zinc-400">
+              <div className="flex items-center gap-2.5">
+                <MapPin className="size-4 text-zinc-500" />
                 <span>100 Fashion Avenue, New York, NY 10001</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="size-4 text-blue-600" />
+              <div className="flex items-center gap-2.5">
+                <Phone className="size-4 text-zinc-500" />
                 <span>+1 (800) 555-8722</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Mail className="size-4 text-blue-600" />
+              <div className="flex items-center gap-2.5">
+                <Mail className="size-4 text-zinc-500" />
                 <span>contact@urbanthreads.com</span>
               </div>
             </div>
@@ -74,15 +74,15 @@ export function Footer() {
           {/* Links Sections */}
           {footerSections.map((section) => (
             <div key={section.title} className="space-y-4">
-              <h4 className="text-xs font-semibold tracking-widest text-white uppercase">
+              <h4 className="text-[10px] font-bold tracking-widest text-white uppercase">
                 {section.title}
               </h4>
-              <ul className="space-y-2.5 text-sm">
+              <ul className="space-y-2 text-xs">
                 {section.links.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-zinc-400 hover:text-blue-600 transition-colors"
+                      className="text-zinc-400 hover:text-white uppercase tracking-wider font-light transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -94,15 +94,15 @@ export function Footer() {
         </div>
 
         {/* Separator */}
-        <div className="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="mt-16 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-zinc-500 uppercase tracking-widest">
           <div>
             &copy; {new Date().getFullYear()} Urban Threads Inc. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <Link href="#" className="hover:text-blue-600 transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-blue-600 transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-blue-600 transition-colors">Cookie Settings</Link>
-            <div className="flex items-center gap-1.5 ml-2 border border-zinc-800 py-1 px-2.5 rounded text-[11px] text-zinc-400 bg-zinc-900/50">
+            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="#" className="hover:text-white transition-colors">Cookie Settings</Link>
+            <div className="flex items-center gap-1.5 ml-2 border border-zinc-800 py-1 px-2.5 rounded text-[10px] text-zinc-400 bg-zinc-900/50">
               <span>IN / INR</span>
             </div>
           </div>

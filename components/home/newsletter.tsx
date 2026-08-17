@@ -37,8 +37,8 @@ export function Newsletter() {
   return (
     <section className="bg-background py-24 font-sans border-b border-border/40 overflow-hidden relative">
       {/* Decorative Blur Backgrounds */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl -z-10 pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-64 h-64 bg-zinc-600/5 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 bg-zinc-400/5 dark:bg-zinc-800/5 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-64 h-64 bg-zinc-600/5 dark:bg-zinc-700/5 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <AnimatePresence mode="wait">
@@ -53,15 +53,15 @@ export function Newsletter() {
             >
               {/* Header */}
               <div className="space-y-3">
-                <span className="text-xs font-semibold tracking-widest text-blue-600 uppercase flex items-center justify-center gap-1.5">
+                <span className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 dark:text-zinc-500 uppercase flex items-center justify-center gap-1.5">
                   <Sparkles className="size-3.5" />
                   Join the Club
                 </span>
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                <h2 className="text-2xl sm:text-3xl font-light tracking-widest text-foreground uppercase">
                   SUBSCRIBE FOR 15% OFF
                 </h2>
-                <div className="w-12 h-1 bg-blue-600 mx-auto rounded" />
-                <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed pt-1.5 font-light">
+                <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-700 mx-auto" />
+                <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed pt-1.5 font-light uppercase tracking-wider">
                   Sign up for our newsletter to receive first access to limited capsule collections, sales, and a 15% coupon on your first order.
                 </p>
               </div>
@@ -79,7 +79,7 @@ export function Newsletter() {
                         setEmail(e.target.value);
                         setError("");
                       }}
-                      className="w-full bg-muted/40 border border-border focus:border-blue-600 rounded-full py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-colors"
+                      className="w-full bg-muted/40 border border-border focus:border-foreground rounded-full py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-colors"
                       required
                     />
                   </div>
@@ -107,7 +107,7 @@ export function Newsletter() {
               </form>
 
               {/* Anti-spam note */}
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">
                 We value your privacy. Unsubscribe at any time.
               </p>
             </motion.div>
@@ -121,13 +121,13 @@ export function Newsletter() {
               className="max-w-md mx-auto bg-muted/30 border border-border/80 p-8 rounded-2xl space-y-5"
             >
               {/* Check Circle */}
-              <div className="size-14 rounded-full bg-blue-600/10 text-blue-600 mx-auto flex items-center justify-center border border-blue-600/20">
+              <div className="size-14 rounded-full bg-zinc-100 dark:bg-zinc-800 text-foreground mx-auto flex items-center justify-center border border-border/50">
                 <Check className="size-6 stroke-[3]" />
               </div>
 
               {/* Success Texts */}
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-foreground">YOU ARE ON THE LIST!</h3>
+                <h3 className="text-lg font-bold text-foreground tracking-widest">YOU ARE ON THE LIST!</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed max-w-sm mx-auto">
                   Thank you for subscribing. We&apos;ve sent a 15% discount code to your email. Check your inbox and promotions folder shortly.
                 </p>
@@ -138,7 +138,7 @@ export function Newsletter() {
                 <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider block">
                   Your Promo Code
                 </span>
-                <span className="text-base font-bold text-blue-600 tracking-widest mt-1 block">
+                <span className="text-base font-bold text-foreground tracking-widest mt-1 block">
                   URBAN15
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function Newsletter() {
               <div className="pt-2">
                 <button
                   onClick={() => setSubscribed(false)}
-                  className="text-xs font-semibold text-foreground hover:underline"
+                  className="text-xs font-semibold text-foreground hover:underline cursor-pointer"
                 >
                   Subscribe another email
                 </button>

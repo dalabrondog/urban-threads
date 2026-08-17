@@ -27,7 +27,7 @@ export function Trending() {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.08,
+        staggerChildren: 0.05,
       },
     },
   };
@@ -38,32 +38,33 @@ export function Trending() {
   };
 
   return (
-    <section id="new-arrivals" className="bg-background py-20 font-sans border-b border-border/40">
+    <section id="new-arrivals" className="bg-background py-24 font-sans border-b border-border/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
         {/* Section Title */}
         <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
-          <span className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
+          <span className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 dark:text-zinc-500 uppercase block">
             Customer Favorites
           </span>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-2xl sm:text-3xl font-light tracking-widest text-foreground uppercase">
             TRENDING PRODUCTS
           </h2>
-          <div className="w-12 h-1 bg-blue-600 mx-auto rounded" />
-          <p className="text-sm text-muted-foreground mt-3">
+          <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-700 mx-auto" />
+          <p className="text-xs text-muted-foreground mt-3 uppercase tracking-wider font-light leading-relaxed">
             Explore our most popular seasonal fits and accessories, crafted to bring modular versatility to your wardrobe.
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-12">
+        {/* Minimalist Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-12 border-b border-border/40 pb-4">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer ${
+              className={`pb-2 text-[10px] font-semibold uppercase tracking-widest transition-all duration-200 cursor-pointer border-b-2 ${
                 activeCategory === cat.id
-                  ? "bg-foreground text-background font-bold shadow-md"
-                  : "bg-muted hover:bg-zinc-200 dark:hover:bg-zinc-800 text-foreground"
+                  ? "border-foreground text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
               {cat.name}
@@ -78,7 +79,7 @@ export function Trending() {
           initial="hidden"
           animate="show"
           key={activeCategory} // forces re-animation when category changes
-          className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product) => (

@@ -46,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <div
       id={product.id}
       onClick={handleCardClick}
-      className="group relative flex flex-col overflow-hidden bg-background border border-border/60 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-xl transition-all duration-300 shadow-sm hover:shadow-md font-sans cursor-pointer"
+      className="group relative flex flex-col overflow-hidden bg-background border border-border/60 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-xl transition-all duration-300 shadow-sm hover:shadow-md font-sans cursor-pointer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -61,7 +61,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Product Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {product.tag && (
-            <span className="bg-blue-600 text-white text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded shadow-sm">
+            <span className="bg-zinc-900 text-white dark:bg-white dark:text-black text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded shadow-sm">
               {product.tag}
             </span>
           )}
@@ -71,7 +71,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
           {(product.id === "p1" || product.id === "p8") && (
-            <span className="bg-amber-600 text-white text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded shadow-sm animate-pulse">
+            <span className="bg-amber-700 text-white text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded shadow-sm animate-pulse">
               Limited Stock
             </span>
           )}
@@ -82,7 +82,7 @@ export function ProductCard({ product }: ProductCardProps) {
           onClick={handleWishlist}
           className={`absolute top-3 right-3 z-10 p-2 rounded-full border shadow-sm backdrop-blur-md transition-all duration-200 cursor-pointer ${
             isFavorited
-              ? "bg-blue-600 border-blue-600 text-white"
+              ? "bg-zinc-900 border-zinc-900 text-white dark:bg-white dark:border-white dark:text-black"
               : "bg-background/80 border-border text-foreground hover:bg-background"
           }`}
         >
@@ -95,7 +95,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Quick View Button */}
           <button
             onClick={handleQuickView}
-            className="p-2.5 bg-background text-foreground hover:text-blue-600 rounded-full border border-border shadow-md hover:scale-110 transition-all duration-250 cursor-pointer"
+            className="p-2.5 bg-background text-foreground hover:text-zinc-600 rounded-full border border-border shadow-md hover:scale-110 transition-all duration-250 cursor-pointer"
             title="Quick View"
           >
             <Eye className="size-4" />
@@ -104,7 +104,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Quick Add To Cart Button */}
           <button
             onClick={handleAddToCart}
-            className="p-2.5 bg-background text-foreground hover:text-blue-600 rounded-full border border-border shadow-md hover:scale-110 transition-all duration-250 cursor-pointer"
+            className="p-2.5 bg-background text-foreground hover:text-zinc-600 rounded-full border border-border shadow-md hover:scale-110 transition-all duration-250 cursor-pointer"
             title="Quick Add to Cart"
           >
             <ShoppingBag className="size-4" />
@@ -116,12 +116,12 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="flex flex-1 flex-col p-4">
         <div className="flex-1">
           {/* Category */}
-          <span className="text-[10px] font-semibold text-blue-600 tracking-widest uppercase">
+          <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 tracking-[0.15em] uppercase block">
             {product.category}
           </span>
 
           {/* Name */}
-          <h3 className="mt-1 text-sm font-semibold text-foreground line-clamp-1 group-hover:text-blue-600 transition-colors">
+          <h3 className="mt-1 text-xs font-semibold uppercase tracking-wider text-foreground line-clamp-1 group-hover:text-zinc-600 transition-colors">
             {product.name}
           </h3>
 
@@ -148,18 +148,18 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-baseline gap-1.5 flex-wrap">
             {hasDiscount ? (
               <>
-                <span className="text-base font-bold text-blue-600">
+                <span className="text-sm font-bold text-foreground">
                   ₹{discountPrice}
                 </span>
                 <span className="text-xs line-through text-muted-foreground">
                   ₹{product.price}
                 </span>
-                <span className="text-[9px] font-bold text-green-600 dark:text-green-400">
-                  ({Math.round(((product.price - discountPrice) / product.price) * 100)}% OFF)
+                <span className="text-[9px] font-bold text-green-600 dark:text-green-400 bg-green-500/10 px-1.5 py-0.5 rounded border border-green-500/10">
+                  {Math.round(((product.price - discountPrice) / product.price) * 100)}% OFF
                 </span>
               </>
             ) : (
-              <span className="text-base font-bold text-foreground">
+              <span className="text-sm font-bold text-foreground">
                 ₹{product.price}
               </span>
             )}
@@ -169,7 +169,7 @@ export function ProductCard({ product }: ProductCardProps) {
             onClick={handleAddToCart}
             variant="ghost"
             size="icon-sm"
-            className="rounded-full border border-border hover:border-blue-600 hover:bg-blue-600/5 hover:text-blue-600 text-foreground cursor-pointer"
+            className="rounded-full border border-border hover:border-foreground hover:bg-foreground hover:text-background text-foreground cursor-pointer"
           >
             <ShoppingBag className="size-3.5" />
           </Button>

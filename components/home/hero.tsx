@@ -21,36 +21,36 @@ interface Slide {
 const slides: Slide[] = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&auto=format&fit=crop&q=80",
-    subtitle: "NEW IN: VOL. II",
+    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1600&auto=format&fit=crop&q=80",
+    subtitle: "NEW COLLECTION / VOL. II",
     title: "THE ART OF SIMPLICITY",
     description: "Curated apparel blending premium minimalism with functional street design. Engineered for absolute comfort.",
     primaryCta: "Shop New Arrivals",
     secondaryCta: "Explore Lookbook",
-    primaryLink: "#new-arrivals",
-    secondaryLink: "#"
+    primaryLink: "/products?new=true",
+    secondaryLink: "/products"
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&auto=format&fit=crop&q=80",
-    subtitle: "EXCLUSIVE DROP",
+    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&auto=format&fit=crop&q=80",
+    subtitle: "EXCLUSIVE LOOKBOOK",
     title: "ELEVATED MODERN UTILITY",
     description: "Discover clean geometric silhouettes, oversized cuts, and technical fabrics tailored for the modern commuter.",
-    primaryCta: "Shop Collection",
-    secondaryCta: "Watch Campaign",
-    primaryLink: "#sale",
-    secondaryLink: "#"
+    primaryCta: "Shop Collections",
+    secondaryCta: "View Products",
+    primaryLink: "/products",
+    secondaryLink: "/products"
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=1600&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&auto=format&fit=crop&q=80",
     subtitle: "SARTORIAL HERITAGE",
     title: "REFINED RAW BASICS",
     description: "Crafted from double-twisted organic cotton and premium recycled cashmere. Clean lines only.",
     primaryCta: "Shop Women",
     secondaryCta: "Shop Men",
-    primaryLink: "#women",
-    secondaryLink: "#men"
+    primaryLink: "/products?category=women",
+    secondaryLink: "/products?category=men"
   }
 ];
 
@@ -86,7 +86,7 @@ export function Hero() {
             className="relative size-full"
           >
             {/* Dark Mask for Text Contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent z-10" />
             <img
               src={slides[currentSlide].image}
               alt={slides[currentSlide].title}
@@ -108,13 +108,13 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="space-y-4"
             >
-              <span className="inline-block text-xs md:text-sm font-bold tracking-widest text-blue-500">
+              <span className="inline-block text-xs md:text-sm font-bold tracking-[0.3em] text-zinc-300">
                 {slides[currentSlide].subtitle}
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight leading-tight uppercase font-sans">
                 {slides[currentSlide].title}
               </h1>
-              <p className="text-sm md:text-base text-zinc-300 max-w-lg leading-relaxed font-light">
+              <p className="text-xs md:text-sm text-zinc-300 max-w-md leading-relaxed font-light tracking-wider">
                 {slides[currentSlide].description}
               </p>
             </motion.div>
@@ -133,17 +133,17 @@ export function Hero() {
                 href={slides[currentSlide].primaryLink}
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "rounded-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs h-11 tracking-wider gap-2 px-6 shadow-lg border border-blue-600 cursor-pointer flex items-center"
+                  "rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-[10px] h-11 tracking-widest gap-2 px-8 border border-white cursor-pointer flex items-center uppercase transition-all"
                 )}
               >
                 {slides[currentSlide].primaryCta}
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-3.5" />
               </a>
               <a
                 href={slides[currentSlide].secondaryLink}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "rounded-full border-white/40 text-white hover:bg-white/10 font-medium text-xs h-11 tracking-wider px-6 cursor-pointer flex items-center"
+                  "rounded-full border-white/50 text-white hover:bg-white hover:text-black font-bold text-[10px] h-11 tracking-widest px-8 cursor-pointer flex items-center uppercase transition-all"
                 )}
               >
                 {slides[currentSlide].secondaryCta}
@@ -157,13 +157,13 @@ export function Hero() {
       <div className="absolute bottom-6 right-6 z-20 hidden sm:flex items-center gap-3">
         <button
           onClick={prevSlide}
-          className="size-10 border border-white/20 hover:border-white text-white rounded-full flex items-center justify-center bg-black/10 hover:bg-black/40 transition-colors"
+          className="size-10 border border-white/20 hover:border-white text-white rounded-full flex items-center justify-center bg-black/10 hover:bg-white/10 transition-all cursor-pointer"
         >
           <ChevronLeft className="size-5" />
         </button>
         <button
           onClick={nextSlide}
-          className="size-10 border border-white/20 hover:border-white text-white rounded-full flex items-center justify-center bg-black/10 hover:bg-black/40 transition-colors"
+          className="size-10 border border-white/20 hover:border-white text-white rounded-full flex items-center justify-center bg-black/10 hover:bg-white/10 transition-all cursor-pointer"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -175,8 +175,8 @@ export function Hero() {
           <button
             key={slide.id}
             onClick={() => setCurrentSlide(index)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              currentSlide === index ? "bg-blue-600 w-8" : "bg-white/40 w-2 hover:bg-white/70"
+            className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+              currentSlide === index ? "bg-white w-8" : "bg-white/30 w-2 hover:bg-white/60"
             }`}
           />
         ))}
