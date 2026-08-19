@@ -6,8 +6,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/product/product-card";
-import { useShop, Product } from "@/context/shop-context";
-import productsData from "@/data/products.json";
+import { useShop } from "@/context/shop-context";
 
 // Import drawer/modal components to ensure state triggers render overlays
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -24,6 +23,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   const productId = resolvedParams.id;
 
   const {
+    products,
     addToCart,
     wishlist,
     toggleWishlist,
@@ -33,7 +33,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   } = useShop();
 
   // Find product by ID
-  const product = (productsData as Product[]).find((p) => p.id === productId);
+  const product = products.find((p) => p.id === productId);
 
   // States
   const [selectedImage, setSelectedImage] = useState("");
@@ -63,7 +63,7 @@ export default function ProductDetailPage({ params }: PageProps) {
       }
       setQuantity(1);
     }
-  }, [product]);
+  }, [product, addRecentlyViewed]);
 
   // Load reviews from context
   const productReviews = useMemo(() => {
@@ -128,7 +128,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   const isFavorited = wishlist.includes(product.id);
 
   // Filter Related Products (same category, excluding current product, max 4 items)
-  const relatedProducts = (productsData as Product[])
+  const relatedProducts = products
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 

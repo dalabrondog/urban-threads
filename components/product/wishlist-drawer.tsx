@@ -5,10 +5,10 @@ import { X, Heart, ShoppingCart, Trash2 } from "lucide-react";
 import { useShop, Product } from "@/context/shop-context";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import productsData from "@/data/products.json";
 
 export function WishlistDrawer() {
   const {
+    products,
     wishlist,
     wishlistOpen,
     setWishlistOpen,
@@ -17,7 +17,7 @@ export function WishlistDrawer() {
   } = useShop();
 
   // Resolve full product items from ids in wishlist
-  const favoritedProducts = (productsData as Product[]).filter((p) =>
+  const favoritedProducts = products.filter((p) =>
     wishlist.includes(p.id)
   );
 

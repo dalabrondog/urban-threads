@@ -6,8 +6,7 @@ import { Search, SlidersHorizontal, ArrowUpDown, RefreshCw, X, Star } from "luci
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/product/product-card";
-import { Product } from "@/context/shop-context";
-import productsData from "@/data/products.json";
+import { useShop } from "@/context/shop-context";
 
 // Import drawer/modal components to ensure state triggers render overlays
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -16,6 +15,7 @@ import { QuickViewModal } from "@/components/product/quick-view-modal";
 import { AuthModal } from "@/components/layout/auth-modal";
 
 function ProductsContent() {
+  const { products } = useShop();
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -103,7 +103,7 @@ function ProductsContent() {
 
   // Filter & Sort Logic
   const filteredAndSortedProducts = useMemo(() => {
-    let result = [...(productsData as Product[])];
+    let result = [...products];
 
     // Category Filter
     if (selectedCategory !== "all") {
@@ -171,7 +171,7 @@ function ProductsContent() {
     }
 
     return result;
-  }, [selectedCategory, newParam, saleParam, searchQuery, maxPrice, minRating, selectedSizes, selectedColors, sortBy]);
+  }, [products, selectedCategory, newParam, saleParam, searchQuery, maxPrice, minRating, selectedSizes, selectedColors, sortBy]);
 
   // Reset all filters helper
   const handleResetFilters = () => {

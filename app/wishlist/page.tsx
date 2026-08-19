@@ -6,8 +6,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/product/product-card";
-import { useShop, Product } from "@/context/shop-context";
-import productsData from "@/data/products.json";
+import { useShop } from "@/context/shop-context";
 
 // Import drawer/modal components to ensure state triggers render overlays
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -16,10 +15,10 @@ import { QuickViewModal } from "@/components/product/quick-view-modal";
 import { AuthModal } from "@/components/layout/auth-modal";
 
 export default function WishlistPage() {
-  const { wishlist, addToCart, toggleWishlist } = useShop();
+  const { products, wishlist, addToCart, toggleWishlist } = useShop();
 
   // Resolve full products in wishlist
-  const favoritedProducts = (productsData as Product[]).filter((p) =>
+  const favoritedProducts = products.filter((p) =>
     wishlist.includes(p.id)
   );
 
@@ -43,7 +42,7 @@ export default function WishlistPage() {
         <div className="mb-6">
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-blue-600 uppercase tracking-widest transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground uppercase tracking-widest transition-colors"
           >
             <ArrowLeft className="size-4" />
             Back to Shop
@@ -53,7 +52,7 @@ export default function WishlistPage() {
         {/* Section Header */}
         <div className="border-b border-border/80 pb-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-foreground uppercase">
+            <h1 className="text-2xl font-light tracking-widest text-foreground uppercase">
               My Wishlist
             </h1>
             <p className="text-xs text-muted-foreground mt-1.5 uppercase tracking-wider">
@@ -64,7 +63,7 @@ export default function WishlistPage() {
           {favoritedProducts.length > 0 && (
             <button
               onClick={handleMoveAllToCart}
-              className="self-start sm:self-center inline-flex items-center gap-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 py-2.5 px-6 font-semibold text-xs tracking-wider uppercase transition-colors"
+              className="self-start sm:self-center inline-flex items-center gap-2 rounded-full bg-foreground text-background hover:bg-foreground/90 py-2.5 px-6 font-bold text-xs tracking-widest uppercase transition-colors"
             >
               <ShoppingBag className="size-4" />
               Move All to Cart
@@ -75,12 +74,12 @@ export default function WishlistPage() {
         {/* Wishlist Content */}
         {favoritedProducts.length === 0 ? (
           <div className="text-center py-24 space-y-6">
-            <div className="size-20 rounded-full bg-blue-600/5 text-blue-600 flex items-center justify-center border border-blue-600/10 mx-auto">
+            <div className="size-20 rounded-full bg-zinc-100 dark:bg-zinc-800 text-foreground flex items-center justify-center border border-border mx-auto">
               <Heart className="size-10 stroke-[1.5]" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-bold tracking-wider text-foreground">YOUR WISHLIST IS EMPTY</h2>
-              <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+              <h2 className="text-sm font-bold tracking-widest text-foreground">YOUR WISHLIST IS EMPTY</h2>
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed uppercase tracking-wider">
                 Keep track of designs you love by tapping the heart icon on product cards.
               </p>
             </div>

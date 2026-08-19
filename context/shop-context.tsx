@@ -1,4 +1,5 @@
 "use client";
+import { supabase } from "@/lib/supabase";
 import productsData from "@/data/products.json";
 import React, { createContext, useContext, useState, useEffect } from "react";
 
@@ -87,6 +88,7 @@ interface User {
 }
 
 interface ShopContextType {
+  products: Product[];
   cart: CartItem[];
   wishlist: string[];
   searchOpen: boolean;
@@ -148,7 +150,29 @@ const initialReviews: Record<string, Review[]> = {
   ]
 };
 
+// Mapper function to translate Postgres snake_case fields to frontend camelCase fields
+function mapSupabaseToProduct(dbProduct: any): Product {
+  return {
+    id: dbProduct.id,
+    name: dbProduct.name,
+    price: dbProduct.price,
+    rating: Number(dbProduct.rating),
+    reviewsCount: dbProduct.reviews_count ?? 0,
+    image: dbProduct.image,
+    imageAlt: dbProduct.image_alt || undefined,
+    category: dbProduct.category,
+    tag: dbProduct.tag || undefined,
+    isNew: dbProduct.is_new ?? false,
+    isSale: dbProduct.is_sale ?? false,
+    discountPrice: dbProduct.discount_price || undefined,
+    description: dbProduct.description,
+    sizes: dbProduct.sizes || [],
+    colors: dbProduct.colors || []
+  };
+}
+
 export function ShopProvider({ children }: { children: React.ReactNode }) {
+  const [products, setProducts] = useState<Product[]>(productsData as Product[]);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [user, setUser] = useState<User | null>(null);
@@ -214,6 +238,32 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {
       console.error("Error loading state from localStorage", e);
     }
+  }, []);
+
+  // Fetch products from Supabase on mount
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const { data, error } = await supabase
+          .from('products')
+          .select('*');
+
+        if (error) {
+          console.warn("Supabase fetch products error, using local fallback:", error);
+          return;
+        }
+
+        if (data && data.length > 0) {
+          const mapped = data.map(mapSupabaseToProduct);
+          setProducts(mapped);
+        } else {
+          console.warn("Supabase fetch returned empty products list, using local fallback.");
+        }
+      } catch (e) {
+        console.warn("Exception during fetching products from Supabase, using local fallback:", e);
+      }
+    }
+    fetchProducts();
   }, []);
 
   // Sync state to localStorage on changes
@@ -458,6 +508,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   return (
     <ShopContext.Provider
       value={{
+        products,
         cart,
         wishlist,
         searchOpen,

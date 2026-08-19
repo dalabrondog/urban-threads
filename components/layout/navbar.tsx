@@ -7,10 +7,10 @@ import { useShop, Product } from "@/context/shop-context";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import productsData from "@/data/products.json";
 
 export function Navbar() {
   const {
+    products,
     cart,
     wishlist,
     setCartOpen,
@@ -53,12 +53,12 @@ export function Navbar() {
       setSearchResults([]);
       return;
     }
-    const filtered = (productsData as Product[]).filter((p) =>
+    const filtered = products.filter((p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.category.toLowerCase().includes(searchQuery.toLowerCase())
     );
     setSearchResults(filtered);
-  }, [searchQuery]);
+  }, [searchQuery, products]);
 
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -99,7 +99,7 @@ export function Navbar() {
               <span className="text-xl font-bold tracking-wider text-foreground">
                 URBAN THREADS
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+              <span className="h-1.5 w-1.5 rounded-full bg-foreground"></span>
             </Link>
           </div>
 
@@ -109,7 +109,7 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium tracking-wide text-foreground/80 transition-colors hover:text-blue-600"
+                className="text-xs font-semibold tracking-widest uppercase text-foreground/80 transition-colors hover:text-zinc-500"
               >
                 {link.name}
               </Link>
@@ -121,7 +121,7 @@ export function Navbar() {
             {/* Search Trigger */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="text-foreground/80 hover:text-blue-600 p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
+              className="text-foreground/80 hover:text-foreground p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
             >
               <Search className="size-5" />
               <span className="sr-only">Search</span>
@@ -133,11 +133,11 @@ export function Navbar() {
             {/* Wishlist Link */}
             <Link
               href="/wishlist"
-              className="relative text-foreground/80 hover:text-blue-600 p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
+              className="relative text-foreground/80 hover:text-foreground p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
             >
               <Heart className="size-5" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
+                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background">
                   {wishlist.length}
                 </span>
               )}
@@ -147,11 +147,11 @@ export function Navbar() {
             {/* Cart Trigger */}
             <button
               onClick={() => setCartOpen(true)}
-              className="relative text-foreground/80 hover:text-blue-600 p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
+              className="relative text-foreground/80 hover:text-foreground p-1.5 sm:p-2 transition-colors rounded-full hover:bg-muted"
             >
               <ShoppingBag className="size-5" />
               {totalCartItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
+                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background">
                   {totalCartItems}
                 </span>
               )}
@@ -247,7 +247,7 @@ export function Navbar() {
                       key={link.name}
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block text-base font-semibold text-foreground/80 hover:text-blue-600 transition-colors py-2"
+                      className="block text-sm font-bold uppercase tracking-widest text-foreground/80 hover:text-zinc-500 transition-colors py-2"
                     >
                       {link.name}
                     </Link>
