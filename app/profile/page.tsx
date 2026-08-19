@@ -8,7 +8,6 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/product/product-card";
 import { useShop, Product } from "@/context/shop-context";
-import productsData from "@/data/products.json";
 
 // Drawers & Modals
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -18,6 +17,7 @@ import { AuthModal } from "@/components/layout/auth-modal";
 
 export default function ProfilePage() {
   const {
+    products,
     user,
     logout,
     savedAddresses,
@@ -37,12 +37,12 @@ export default function ProfilePage() {
 
   // Resolve recently viewed products (maintaining search/recently viewed order)
   const recentlyViewedProducts = recentlyViewed
-    .map((id) => (productsData as Product[]).find((p) => p.id === id))
+    .map((id) => products.find((p) => p.id === id))
     .filter((p): p is Product => p !== undefined)
     .slice(0, 4);
 
   // Resolve wishlist products
-  const wishlistProducts = (productsData as Product[])
+  const wishlistProducts = products
     .filter((p) => wishlist.includes(p.id))
     .slice(0, 4);
 

@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import { ProductCard } from "../product/product-card";
-import { Product } from "@/context/shop-context";
+import { useShop } from "@/context/shop-context";
 import { motion, AnimatePresence } from "framer-motion";
-import productsData from "@/data/products.json";
 
 export function Trending() {
+  const { products } = useShop();
   const [activeCategory, setActiveCategory] = useState("all");
 
   const categories = [
@@ -19,8 +19,8 @@ export function Trending() {
 
   const filteredProducts =
     activeCategory === "all"
-      ? (productsData as Product[])
-      : (productsData as Product[]).filter((p) => p.category === activeCategory);
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
   const containerVariants = {
     hidden: { opacity: 0 },

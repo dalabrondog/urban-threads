@@ -7,10 +7,10 @@ import { useShop, Product } from "@/context/shop-context";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import productsData from "@/data/products.json";
 
 export function Navbar() {
   const {
+    products,
     cart,
     wishlist,
     setCartOpen,
@@ -53,12 +53,12 @@ export function Navbar() {
       setSearchResults([]);
       return;
     }
-    const filtered = (productsData as Product[]).filter((p) =>
+    const filtered = products.filter((p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.category.toLowerCase().includes(searchQuery.toLowerCase())
     );
     setSearchResults(filtered);
-  }, [searchQuery]);
+  }, [searchQuery, products]);
 
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 

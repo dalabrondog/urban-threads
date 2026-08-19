@@ -6,8 +6,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ProductCard } from "@/components/product/product-card";
-import { useShop, Product } from "@/context/shop-context";
-import productsData from "@/data/products.json";
+import { useShop } from "@/context/shop-context";
 
 // Import drawer/modal components to ensure state triggers render overlays
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -16,10 +15,10 @@ import { QuickViewModal } from "@/components/product/quick-view-modal";
 import { AuthModal } from "@/components/layout/auth-modal";
 
 export default function WishlistPage() {
-  const { wishlist, addToCart, toggleWishlist } = useShop();
+  const { products, wishlist, addToCart, toggleWishlist } = useShop();
 
   // Resolve full products in wishlist
-  const favoritedProducts = (productsData as Product[]).filter((p) =>
+  const favoritedProducts = products.filter((p) =>
     wishlist.includes(p.id)
   );
 
